@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zinchapidia - 나의 문화생활 기록장</title>
+  <!-- 화면 꾸미기(색, 글꼴, 배치)는 style.css 에 있어요 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>zinchapidia</h1>
+    <p class="subtitle">나만 보는 문화생활 기록장</p>
+  </header>
+
+  <!-- 카테고리 탭: 버튼은 app.js 가 자동으로 만들어 넣어요 -->
+  <nav id="tabs"></nav>
+
+  <main>
+    <!-- 새 기록 입력 폼 -->
+    <form id="record-form">
+      <h2 id="form-title">새 기록</h2>
+
+      <label>
+        제목
+        <input type="text" id="title" required placeholder="예: 인터스텔라">
+      </label>
+
+      <label>
+        날짜
+        <input type="date" id="date" required>
+      </label>
+
+      <div class="field">
+        <span>별점</span>
+        <!-- 별 5개도 app.js 가 만들어요. 클릭하면 점수가 바뀌어요 -->
+        <div id="star-input" class="stars"></div>
+      </div>
+
+      <label>
+        한줄평
+        <input type="text" id="comment" maxlength="100" placeholder="한 줄로 남겨보세요">
+      </label>
+
+      <button type="submit">저장하기</button>
+    </form>
+
+    <!-- 저장된 기록 목록 -->
+    <section>
+      <h2 id="list-title">기록</h2>
+      <ul id="record-list"></ul>
+      <p id="empty-message">아직 기록이 없어요. 첫 기록을 남겨보세요!</p>
+    </section>
+  </main>
+
+  <!-- 동작(저장, 삭제, 탭 전환)은 app.js 에 있어요 -->
+  <script src="app.js"></script>
+</body>
+</html>
