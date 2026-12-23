@@ -1,0 +1,36 @@
+{
+  "name": "maintenance-log-pet",
+  "productName": "Maintenance Log Pet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "바탕화면을 돌아다니는 캐릭터와 함께 쓰는 유지보수 일지 (1주차 시험용)",
+  "author": "zizonz",
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build": "electron-builder --win portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.zizonz.maintenancelogpet",
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "electronLanguages": [
+      "ko",
+      "en-US"
+    ],
+    "win": {
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "maintenance-log-pet-test-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
