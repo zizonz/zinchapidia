@@ -1,7 +1,8 @@
 // 앱의 시작점: 창을 만들고, 캐릭터를 움직이고, 트레이 메뉴를 관리해요.
-const { app, BrowserWindow, Menu, Tray, ipcMain, screen } = require("electron");
+const { app, BrowserWindow, Menu, Tray, ipcMain, screen, session } = require("electron");
 const path = require("node:path");
 const { createWalker, step, toBounds, contains } = require("./walker");
+const { pinToDesktop } = require("./desktop-pin");
 
 const PET_SIZE = 64;
 const TICK_MS = 33; // 약 1초에 30번 움직여요
@@ -17,7 +18,7 @@ const webPreferences = {
   contextIsolation: true,
   nodeIntegration: false,
   sandbox: true,
-  spellcheck: false, // 맞춤법 사전을 인터넷에서 내려받지 않게 해요
+  spellcheck: false,
 };
 
 function createPet() {
@@ -31,11 +32,12 @@ function createPet() {
     resizable: false,
     hasShadow: false,
     skipTaskbar: true,
-    alwaysOnTop: true,
+    show: false, // 바탕화면에 붙인 다음에 보여줘요
     focusable: false, // 일하는 중에 키보드 입력을 빼앗지 않아요
     webPreferences,
   });
   petWindow.loadFile(path.join(__dirname, "pet.html"));
+  petWindow.once("ready-to-show", showPet);
 
   let last = Date.now();
   const timer = setInterval(() => {
@@ -74,9 +76,15 @@ function openPanel() {
   });
 }
 
+// 창은 보일 때마다 앞으로 나오려고 해서, 보여준 직후 다시 바탕화면에 붙여요.
+function showPet() {
+  petWindow.showInactive();
+  pinToDesktop(petWindow);
+}
+
 function togglePet() {
   if (petWindow.isVisible()) petWindow.hide();
-  else petWindow.showInactive();
+  else showPet();
 }
 
 function createTray() {
@@ -97,12 +105,14 @@ if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on("second-instance", () => {
-    if (petWindow) petWindow.showInactive();
+    if (petWindow) showPet();
   });
   // 일지 창을 닫아도 캐릭터는 남아요. 앱은 "끝내기"로만 꺼져요.
   app.on("window-all-closed", () => {});
 
   app.whenReady().then(() => {
+    // 맞춤법 사전을 인터넷에서 내려받지 않게 해요. 이 앱은 인터넷을 쓰지 않아요.
+    session.defaultSession.setSpellCheckerEnabled(false);
     ipcMain.on("open-panel", openPanel);
     ipcMain.on("toggle-pet", togglePet);
     ipcMain.on("quit", () => app.quit());

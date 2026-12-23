@@ -1,7 +1,7 @@
 {
   "name": "maintenance-log-pet",
   "productName": "Maintenance Log Pet",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "바탕화면을 돌아다니는 캐릭터와 함께 쓰는 유지보수 일지 (1주차 시험용)",
   "author": "zizonz",
@@ -32,5 +32,8 @@
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
   }
 }

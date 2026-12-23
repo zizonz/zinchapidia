@@ -1,0 +1,27 @@
+name: Windows에서 앱 확인
+
+on:
+  push:
+    paths:
+      - "desktop/**"
+      - ".github/workflows/desktop-windows.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npx electron-builder --win dir --x64 --publish never
+      - run: node scripts/windows-smoke.js "dist/win-unpacked/Maintenance Log Pet.exe"
